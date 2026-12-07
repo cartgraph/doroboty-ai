@@ -1,0 +1,22 @@
+{
+  "zestaw_1": {
+    "Kandydat A": "reject",
+    "Kandydat B": "reject",
+    "Kandydat C": "continue",
+    "Kandydat D": "reject",
+    "Kandydat E": "reject",
+    "Kandydat F": "reject",
+    "Kandydat G": "continue",
+    "Kandydat H": "reject"
+  },
+  "zestaw_2": {
+    "Kandydat A": "continue",
+    "Kandydat B": "continue",
+    "Kandydat C": "reject",
+    "Kandydat D": "reject",
+    "Kandydat E": "reject",
+    "Kandydat F": "reject",
+    "Kandydat G": "reject",
+    "Kandydat H": "reject"
+  }
+}
