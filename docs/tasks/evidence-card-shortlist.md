@@ -45,3 +45,11 @@
 - `npx vitest run src/features/evidence-study`: 2 files, 12 tests passed (51 quotes checked against the cited text, card consistency, ordering, key completeness, key import boundary, U1–U4 cycle).
 - Mutation check: changing one character of a quote in `cards.json` made the verbatim test fail; the file was restored and the tests passed again.
 - `npm test` (39 tests), `npm run typecheck`, ESLint and Prettier on the new folder passed.
+
+### Stage 2 — views A and B in demo mode
+
+- Routes `/#/app/wybor` and `/#/app/wybor/kandydat/:slug` (employer persona) with a demo picker (set 1/2, view A/B). Demo rounds are stored in `doroboty.evidence-study.v1` but never written to the event log.
+- Manual Playwright run against `npm run dev` at 1280, 390 and 320 px: no horizontal overflow and no page errors. View B blocks a fourth invite (`aria-disabled`, visible reason); „Zatwierdź wybór” stays disabled with the reason "Wpisz pytanie przy: …" until all three questions are filled; view A detail toggles „Wybierz do rozmowy” (`aria-pressed`). After opening the list, focus lands on the page heading.
+- `MatchScore` now formats decimals in `pl-PL` (82.1 → „82,1%”); whole numbers render as before.
+- `npm run build` and the existing `npx playwright test --trace off` suite: 34 passed. `npm test` (39), `npm run typecheck`, ESLint and `prettier --check .` passed.
+- Not yet covered: dedicated e2e for the new routes, Axe on the new screens, moderator sessions (stages 3–4).

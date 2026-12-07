@@ -17,6 +17,9 @@ import {
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import { StudyProvider } from "@/features/evidence-study/store";
+import { RecruiterPage } from "@/features/evidence-study/recruiter-page";
+import { CandidateDetail } from "@/features/evidence-study/candidate-detail";
 function AppRoutes() {
   return (
     <Routes>
@@ -134,6 +137,22 @@ function AppRoutes() {
           }
         />
         <Route
+          path="app/wybor"
+          element={
+            <RequireRole role="employer">
+              <RecruiterPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/wybor/kandydat/:slug"
+          element={
+            <RequireRole role="employer">
+              <CandidateDetail />
+            </RequireRole>
+          }
+        />
+        <Route
           path="app/case"
           element={
             <RequireRole role="operator">
@@ -150,9 +169,11 @@ function AppRoutes() {
 export function App() {
   return (
     <PrototypeProvider>
-      <HashRouter>
-        <AppRoutes />
-      </HashRouter>
+      <StudyProvider>
+        <HashRouter>
+          <AppRoutes />
+        </HashRouter>
+      </StudyProvider>
     </PrototypeProvider>
   );
 }

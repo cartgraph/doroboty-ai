@@ -1,0 +1,692 @@
+/* Recruiter evidence-card study: Poster People roles adapted to the employer workspace.
+   Reuses record-sheet, record-meta, MatchScore, BackLink and Button; owns only this route's geometry
+   and the noninteractive evidence-status fact. */
+
+.study-eyebrow {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gui-text-muted);
+}
+.study-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.study-heading [data-slot="button"],
+.study-decisions [data-slot="button"],
+.selection-panel [data-slot="button"] {
+  max-width: 100%;
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+.study-task {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.study-lead {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.study-reading {
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Job publication and brief: one outlined sheet with line-separated sections. */
+.study-brief {
+  margin-top: 24px;
+  padding: 24px 28px;
+  border: 1px solid var(--gui-text);
+  border-radius: 24px;
+  background: white;
+}
+.study-brief h2 {
+  margin-top: 6px;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+.study-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+.study-facts > div {
+  display: flex;
+  gap: 8px;
+}
+.study-facts dt {
+  color: var(--gui-text-muted);
+}
+.study-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.study-brief-body {
+  display: grid;
+  gap: 24px 32px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #d8d5d1;
+}
+.study-brief-body[data-columns="2"] {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.study-brief-body h3,
+.study-candidates-heading h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  margin-bottom: 10px;
+}
+.study-requirement-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.study-requirement-list li {
+  display: flex;
+  gap: 10px;
+}
+.study-requirement-id {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--gui-text);
+  border-radius: 10px;
+  background: var(--gui-canvas);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Native disclosure, same recipe as the application offer preview. */
+.study-disclosure {
+  margin-top: 18px;
+  border-top: 1px solid #d8d5d1;
+}
+.study-disclosure summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.study-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.study-disclosure summary:hover {
+  background: var(--gui-color-1-transparent);
+}
+.study-disclosure summary:focus-visible {
+  outline: 2px solid var(--gui-focus);
+  outline-offset: 4px;
+}
+.study-disclosure summary svg {
+  flex-shrink: 0;
+}
+.study-disclosure[open] summary svg {
+  transform: rotate(180deg);
+}
+.study-disclosure > .study-reading,
+.study-fulltext {
+  padding: 6px 0 8px;
+}
+.study-fulltext h4 {
+  margin: 14px 0 6px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.study-fulltext h4:first-child {
+  margin-top: 0;
+}
+
+/* List + sticky invitation panel. */
+.study-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 330px);
+  align-items: start;
+  gap: 28px;
+  margin-top: 32px;
+}
+.study-candidates {
+  min-width: 0;
+}
+.study-candidates-heading {
+  margin-bottom: 16px;
+}
+.study-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.study-aside {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+/* View A row: C09 listing anatomy (white, one ink contour, 24px radius, side column). */
+.study-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 1px solid var(--gui-text);
+  border-radius: 24px;
+  background: white;
+  overflow: hidden;
+}
+.study-row-main {
+  min-width: 0;
+  padding: 20px 22px;
+}
+.study-row-title {
+  font-size: 28px;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+}
+.study-row-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.study-row-facts {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--gui-text-muted);
+}
+.study-row-excerpt {
+  display: -webkit-box;
+  margin-top: 10px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--gui-text-muted);
+}
+.study-row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 20px 22px;
+  border-left: 1px solid var(--gui-text);
+}
+.study-decision-fact {
+  padding: 3px 12px;
+  border-radius: 18px;
+  background: #ffe0f7;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* View B evidence card. */
+.evidence-card {
+  border: 1px solid var(--gui-text);
+  border-radius: 24px;
+  background: white;
+  padding: 22px 24px;
+  min-width: 0;
+}
+.evidence-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d8d5d1;
+}
+.evidence-identity {
+  min-width: 0;
+}
+.evidence-identity h3 {
+  font-size: 28px;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+}
+.evidence-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--gui-text-muted);
+}
+.evidence-count {
+  display: grid;
+  justify-items: end;
+  max-width: 190px;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--gui-text-muted);
+}
+.evidence-count strong {
+  font-family: var(--gui-font-brand);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.8px;
+  color: var(--gui-text);
+}
+.evidence-requirements {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.evidence-requirement {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.8fr) minmax(0, 1.5fr);
+  gap: 10px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid #d8d5d1;
+}
+.evidence-requirement-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.evidence-requirement-head h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.evidence-requirement-body {
+  min-width: 0;
+}
+.evidence-quote {
+  margin: 0;
+}
+.evidence-quote blockquote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--gui-text);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.evidence-quote figcaption,
+.evidence-empty,
+.evidence-note {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gui-text-muted);
+}
+.evidence-empty {
+  margin-top: 0;
+  font-size: 14px;
+}
+.evidence-note {
+  color: var(--gui-text);
+}
+
+/* Noninteractive status fact: text + icon carry the meaning, fill only supports it. */
+.evidence-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border: 1px solid var(--gui-text);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.evidence-status svg {
+  flex-shrink: 0;
+}
+.evidence-status[data-status="confirmed"] {
+  background: var(--gui-text);
+  color: white;
+}
+.evidence-status[data-status="declared"] {
+  background: #ffe0f7;
+  color: var(--gui-text);
+}
+.evidence-status[data-status="missing"] {
+  border-color: #d8d5d1;
+  background: white;
+  color: var(--gui-text);
+}
+
+/* Supporting callout (C22 offer-extra): paper, 18px radius, no second contour. */
+.evidence-extra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--gui-canvas);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.evidence-extra h4 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.evidence-extra ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+.evidence-actions {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #d8d5d1;
+}
+.study-decisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Toggle decisions: constant names with aria-pressed; selected = ink with white text. */
+.study-toggle[aria-pressed="true"] {
+  background: var(--gui-text);
+  color: white;
+  --control-hover-bg: var(--gui-neutral-9);
+  --control-hover-text: white;
+}
+.study-toggle[data-disabled] {
+  background: var(--gui-control-disabled);
+  color: var(--gui-neutral-8);
+  box-shadow: inset 0 0 0 1px #d8d5d1;
+}
+
+/* Invitation panel. */
+.selection-panel {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid var(--gui-text);
+  border-radius: 24px;
+  background: white;
+}
+.selection-panel h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.selection-panel h2:focus-visible {
+  outline: 2px solid var(--gui-focus);
+  outline-offset: 3px;
+}
+.selection-count {
+  margin: 8px 0 14px;
+  font-size: 15px;
+}
+.selection-count strong {
+  font-size: 18px;
+}
+.selection-list {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.selection-list li {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #d8d5d1;
+}
+.selection-list label {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.selection-list label span {
+  color: var(--gui-text-muted);
+}
+.selection-list textarea {
+  min-height: 84px;
+}
+.selection-list .selection-remove {
+  justify-self: start;
+  font-size: 13px;
+}
+.selection-hint {
+  margin: 14px 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gui-text-muted);
+}
+.selection-panel .selection-submit {
+  width: 100%;
+}
+
+/* Stage screens: picker, instructions, break, end and demo result. */
+.study-stage {
+  max-width: 760px;
+}
+.study-stage > h1 {
+  margin-top: 6px;
+}
+.study-stage > [data-slot="button"] {
+  margin-top: 24px;
+}
+.study-stage .prototype-notice {
+  margin-top: 20px;
+  padding: 14px 18px;
+}
+.study-picker {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 8px 24px 24px;
+  border: 1px solid var(--gui-text);
+  border-radius: 24px;
+  background: white;
+}
+.study-choice {
+  min-width: 0;
+  margin: 0;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid #d8d5d1;
+}
+.study-choice legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.study-choice label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  clear: both;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.study-choice input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--gui-text);
+}
+.study-picker > [data-slot="button"] {
+  justify-self: start;
+  margin-top: 12px;
+}
+.study-steps {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: study-steps;
+}
+.study-steps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  counter-increment: study-steps;
+}
+.study-steps li::before {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gui-text);
+  border-radius: 50%;
+  background: var(--gui-canvas);
+  font-size: 12px;
+  content: counter(study-steps, decimal-leading-zero);
+}
+.study-stage > .record-caption {
+  margin-top: 18px;
+}
+.study-summary {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.study-summary li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1px solid var(--gui-text);
+  border-radius: 18px;
+  background: white;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Detail page (view A): sheet + invitation panel. */
+.study-detail-layout {
+  margin-top: 40px;
+}
+
+@media (max-width: 1100px) {
+  .study-layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 22px;
+  }
+  .evidence-requirement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .evidence-requirement-head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .evidence-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 950px) {
+  .study-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study-aside {
+    position: static;
+  }
+  .selection-panel {
+    max-height: none;
+  }
+  .study-brief-body[data-columns="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .study-detail .record-tabs {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .evidence-requirement-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .study-brief,
+  .evidence-card {
+    padding: 18px 16px;
+  }
+  .study-brief h2 {
+    font-size: 28px;
+  }
+  .study-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study-row-main {
+    padding: 18px 16px 12px;
+  }
+  .study-row-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 16px 16px;
+    border-left: 0;
+    border-top: 1px solid #d8d5d1;
+  }
+  .study-row-title,
+  .evidence-identity h3 {
+    font-size: 26px;
+  }
+  .evidence-count {
+    justify-items: start;
+    max-width: none;
+    text-align: left;
+  }
+  .study-decisions {
+    flex-direction: column;
+  }
+  .study-picker {
+    padding: 4px 16px 18px;
+  }
+  .selection-panel {
+    padding: 18px 16px;
+  }
+}
