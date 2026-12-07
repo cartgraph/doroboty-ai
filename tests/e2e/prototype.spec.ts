@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { initialState } from "../../src/features/prototype/model";
 import { STORAGE_KEY } from "../../src/features/prototype/storage";
@@ -994,4 +994,63 @@ test("candidate snapshot supports custom CV and long content at desktop and mobi
   await expect(page.getByRole("tabpanel", { name: "Odpowiedź", exact: true })).toContainText(
     record.answer,
   );
+});
+
+/** Relative luminance contrast of two computed colors: rgb()/rgba() or color(srgb …) from color-mix. */
+function contrastRatio(foreground: string, background: string) {
+  const channels = (value: string) => {
+    const srgb = value.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
+    if (srgb) return srgb.slice(1, 4).map(Number);
+    const rgb = value.match(/rgba?\((\d+), (\d+), (\d+)/);
+    if (!rgb) throw new Error(`Unsupported color ${value}`);
+    return rgb.slice(1, 4).map((c) => Number(c) / 255);
+  };
+  const luminance = (value: string) => {
+    const [r, g, b] = channels(value).map((c) =>
+      c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4,
+    );
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [light, dark] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+test("destructive actions keep AA text contrast at rest and on hover", async ({ page }) => {
+  const expectReadable = async (button: Locator) => {
+    const colors = () =>
+      button.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { text: style.color, fill: style.backgroundColor };
+      });
+    await page.mouse.move(0, 0);
+    const rest = await colors();
+    await button.hover();
+    const hover = await colors();
+    expect(contrastRatio(rest.text, rest.fill)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(hover.text, hover.fill)).toBeGreaterThanOrEqual(4.5);
+    expect(hover.fill).not.toBe(rest.fill);
+  };
+  await page.addInitScript(() => {
+    // Read final colors, not a frame of the hover transition.
+    document.addEventListener("DOMContentLoaded", () => {
+      const style = document.createElement("style");
+      style.textContent = "*, *::before, *::after { transition: none !important; }";
+      document.head.append(style);
+    });
+  });
+  await choose(page, "Prowadzący");
+  await page.goto("/#/app/settings");
+  const reset = page.getByRole("button", { name: "Resetuj scenariusz", exact: true });
+  await expectReadable(reset);
+  await reset.click();
+  const dialog = page.getByRole("alertdialog");
+  await expectReadable(dialog.getByRole("button", { name: "Resetuj", exact: true }));
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(results.violations).toEqual([]);
+  await dialog.getByRole("button", { name: "Anuluj", exact: true }).click();
+
+  await application(page);
+  await page.getByRole("link", { name: "AI Product Manager", exact: true }).click();
+  await page.getByRole("button", { name: "Wycofaj aplikację", exact: true }).click();
+  await expectReadable(page.getByRole("button", { name: "Potwierdź wycofanie", exact: true }));
 });

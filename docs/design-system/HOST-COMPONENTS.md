@@ -38,7 +38,7 @@ MatchScore uses the source fact-pill anatomy with dedicated **host** colors: 0â€
 
 [interactions.css](../../src/app/interactions.css) owns feedback for enabled anchors, native buttons, button-role controls and submit/button/reset inputs, including portal consumers. Every enabled action gets a pointer and a visible background/text color change. Disabled/native/Base UI unavailable states are excluded and use an unavailable cursor.
 
-Button variants set `--control-hover-bg`; `--control-hover-text` can preserve selected-state contrast. Primary pink becomes #ffacef; quiet controls/plain links use supporting pink; selected ink navigation remains ink/white and lightens on hover. Preserve existing outlines, geometry and state semantics. A disclosure `summary` has its own equivalent pointer/hover/focus recipe in the application composition. Noninteractive scores, salary and labels receive no action hover.
+Button variants set `--control-hover-bg`; `--control-hover-text` can preserve selected-state contrast. Primary pink becomes #ffacef; quiet controls/plain links use supporting pink; selected ink navigation remains ink/white and lightens on hover. Destructive is a host treatment (the kit shows none): `--gui-danger-action` #cc0029 with white text and the ink contour, darkened toward ink on hover with white text kept (5.83:1 at rest, 7.2:1 hover). Keep `--gui-error` for outlines and borders; it is not a text background. Preserve existing outlines, geometry and state semantics. A disclosure `summary` has its own equivalent pointer/hover/focus recipe in the application composition. Noninteractive scores, salary and labels receive no action hover.
 
 ## Application offer preview and form
 

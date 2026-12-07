@@ -131,6 +131,8 @@
   /* Dark labels on pink actions. */
   --gui-accent-text-accessible: var(--gui-neutral-10);
   --gui-danger: var(--gui-error);
+  /* Destructive action fill: white text 5.83:1; hover (85% with ink) 7.2:1. --gui-error stays for outlines. */
+  --gui-danger-action: #cc0029;
   --gui-focus: #181818;
   --gui-link: var(--gui-color-2);
   --gui-control: #ffffff;

@@ -276,7 +276,7 @@ export function ModeratorPage() {
           zestawień, a jej kolejność wraca do puli.
         </p>
         {(study.state.sessions.length > 0 || study.blocked) && (
-          <Button variant="outline" onClick={() => setPending({ kind: "clear" })}>
+          <Button variant="destructive" onClick={() => setPending({ kind: "clear" })}>
             Usuń wszystkie dane badania
           </Button>
         )}
