@@ -1,0 +1,649 @@
+[
+  {
+    "set": 1,
+    "requirements": [
+      { "id": "R1", "text": "Własny komponent: kandydat sam zbudował część rozwiązania" },
+      { "id": "R2", "text": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników" },
+      { "id": "R3", "text": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu" },
+      { "id": "R4", "text": "Podobny obszar zastosowania" }
+    ],
+    "cards": [
+      {
+        "label": "Kandydat A",
+        "confirmed_by_example": 2,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: katalog produktów.",
+            "source": "profil",
+            "note": "inny obszar: katalog produktów"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Utrzymanie", "Podobny obszar zastosowania"],
+        "interview_question": "Kto utrzymywał to rozwiązanie po wdrożeniu i co zmieniłbyś, gdybyś to Ty za nie odpowiadał?"
+      },
+      {
+        "label": "Kandydat B",
+        "confirmed_by_example": 0,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "brak",
+            "quote": "Zbierałem uwagi do prototypu i porządkowałem przykłady.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": "Nie miałem odpowiedzialności za utrzymanie.",
+            "source": "profil"
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: dokumenty operacyjne.",
+            "source": "profil",
+            "note": "inny obszar: dokumenty operacyjne"
+          }
+        ],
+        "material": "Materiały: prezentacja demonstracji i przykłady odpowiedzi.",
+        "gaps": [
+          "Własny komponent",
+          "Utrzymanie",
+          "Podobny obszar zastosowania",
+          "Sprawdzenie działania"
+        ],
+        "interview_question": "Który element rozwiązania zbudowałeś sam, od początku do końca, i jak sprawdziłeś, że działa?"
+      },
+      {
+        "label": "Kandydat C",
+        "confirmed_by_example": 2,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw.",
+            "source": "profil",
+            "note": "inny obszar: planowanie dostaw"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Utrzymanie", "Podobny obszar zastosowania"],
+        "interview_question": "Kto utrzymywał to rozwiązanie po wdrożeniu i co zmieniłbyś, gdybyś to Ty za nie odpowiadał?"
+      },
+      {
+        "label": "Kandydat D",
+        "confirmed_by_example": 0,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "brak",
+            "quote": "Przygotowywałem prompty i prezentację; implementację usługi wykonał drugi zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "tylko deklaracja",
+            "quote": "Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres.",
+            "source": "odpowiedź"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: katalog produktów.",
+            "source": "profil",
+            "note": "inny obszar: katalog produktów"
+          }
+        ],
+        "material": "Materiały: prezentacja demonstracji i przykłady odpowiedzi.",
+        "gaps": [
+          "Własny komponent",
+          "Utrzymanie",
+          "Podobny obszar zastosowania",
+          "Sprawdzenie działania"
+        ],
+        "interview_question": "Który element rozwiązania zbudowałeś sam, od początku do końca, i jak sprawdziłeś, że działa?"
+      },
+      {
+        "label": "Kandydat E",
+        "confirmed_by_example": 1,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "brak",
+            "quote": "Osobę od integracji wybierał kierownik.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sprawdzałem gotowe odpowiedzi i opisywałem przypadki.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: dokumenty operacyjne.",
+            "source": "profil",
+            "note": "inny obszar: dokumenty operacyjne"
+          }
+        ],
+        "material": "Materiały: prezentacja demonstracji i przykłady odpowiedzi.",
+        "gaps": ["Własny komponent", "Utrzymanie", "Podobny obszar zastosowania"],
+        "interview_question": "Który element rozwiązania zbudowałeś sam, od początku do końca, i jak sprawdziłeś, że działa?"
+      },
+      {
+        "label": "Kandydat F",
+        "confirmed_by_example": 3,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "konkretny przykład",
+            "quote": "Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji.",
+            "source": "profil"
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw.",
+            "source": "profil",
+            "note": "inny obszar: planowanie dostaw"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Podobny obszar zastosowania"],
+        "interview_question": "Twój projekt dotyczył innego obszaru. Co z tamtej pracy przeniósłbyś wprost do naszego zadania?"
+      },
+      {
+        "label": "Kandydat G",
+        "confirmed_by_example": 1,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "brak",
+            "quote": "Osobę od integracji wybierał kierownik.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sprawdzałem gotowe odpowiedzi i opisywałem przypadki.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu.",
+            "source": "profil",
+            "note": "inny obszar: wiedza zespołu"
+          }
+        ],
+        "material": "Materiały: prezentacja demonstracji i przykłady odpowiedzi.",
+        "gaps": ["Własny komponent", "Utrzymanie", "Podobny obszar zastosowania"],
+        "interview_question": "Który element rozwiązania zbudowałeś sam, od początku do końca, i jak sprawdziłeś, że działa?"
+      },
+      {
+        "label": "Kandydat H",
+        "confirmed_by_example": 0,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "brak",
+            "quote": "Przygotowywałem prompty i prezentację; implementację usługi wykonał drugi zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "tylko deklaracja",
+            "quote": "Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres.",
+            "source": "odpowiedź"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: kontrola dokumentacji.",
+            "source": "profil",
+            "note": "inny obszar: kontrola dokumentacji"
+          }
+        ],
+        "material": "Materiały: prezentacja demonstracji i przykłady odpowiedzi.",
+        "gaps": [
+          "Własny komponent",
+          "Utrzymanie",
+          "Podobny obszar zastosowania",
+          "Sprawdzenie działania"
+        ],
+        "interview_question": "Który element rozwiązania zbudowałeś sam, od początku do końca, i jak sprawdziłeś, że działa?"
+      }
+    ]
+  },
+  {
+    "set": 2,
+    "requirements": [
+      { "id": "R1", "text": "Własny komponent: kandydat sam zbudował część rozwiązania" },
+      { "id": "R2", "text": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników" },
+      { "id": "R3", "text": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu" },
+      { "id": "R4", "text": "Podobny obszar zastosowania" }
+    ],
+    "cards": [
+      {
+        "label": "Kandydat A",
+        "confirmed_by_example": 3,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Mój zakres obejmował kod indeksowania i zestaw testów.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Mój zakres obejmował kod indeksowania i zestaw testów.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "konkretny przykład",
+            "quote": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu.",
+            "source": "profil"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Utrzymanie"],
+        "interview_question": "Kto utrzymywał to rozwiązanie po wdrożeniu i co zmieniłbyś, gdybyś to Ty za nie odpowiadał?"
+      },
+      {
+        "label": "Kandydat B",
+        "confirmed_by_example": 2,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: katalog produktów.",
+            "source": "profil",
+            "note": "inny obszar: katalog produktów"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Utrzymanie", "Podobny obszar zastosowania"],
+        "interview_question": "Kto utrzymywał to rozwiązanie po wdrożeniu i co zmieniłbyś, gdybyś to Ty za nie odpowiadał?"
+      },
+      {
+        "label": "Kandydat C",
+        "confirmed_by_example": 2,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw.",
+            "source": "profil",
+            "note": "inny obszar: planowanie dostaw"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Utrzymanie", "Podobny obszar zastosowania"],
+        "interview_question": "Kto utrzymywał to rozwiązanie po wdrożeniu i co zmieniłbyś, gdybyś to Ty za nie odpowiadał?"
+      },
+      {
+        "label": "Kandydat D",
+        "confirmed_by_example": 1,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "brak",
+            "quote": "Zbierałem uwagi do prototypu i porządkowałem przykłady.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "tylko deklaracja",
+            "quote": "Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres.",
+            "source": "odpowiedź"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": "Nie miałem odpowiedzialności za utrzymanie.",
+            "source": "profil"
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "konkretny przykład",
+            "quote": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu.",
+            "source": "profil"
+          }
+        ],
+        "material": "Materiały: prezentacja demonstracji i przykłady odpowiedzi.",
+        "gaps": ["Własny komponent", "Utrzymanie", "Sprawdzenie działania"],
+        "interview_question": "Który element rozwiązania zbudowałeś sam, od początku do końca, i jak sprawdziłeś, że działa?"
+      },
+      {
+        "label": "Kandydat E",
+        "confirmed_by_example": 0,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "brak",
+            "quote": "Zbierałem uwagi do prototypu i porządkowałem przykłady.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": "Nie miałem odpowiedzialności za utrzymanie.",
+            "source": "profil"
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: katalog produktów.",
+            "source": "profil",
+            "note": "inny obszar: katalog produktów"
+          }
+        ],
+        "material": "Materiały: prezentacja demonstracji i przykłady odpowiedzi.",
+        "gaps": [
+          "Własny komponent",
+          "Utrzymanie",
+          "Podobny obszar zastosowania",
+          "Sprawdzenie działania"
+        ],
+        "interview_question": "Który element rozwiązania zbudowałeś sam, od początku do końca, i jak sprawdziłeś, że działa?"
+      },
+      {
+        "label": "Kandydat F",
+        "confirmed_by_example": 3,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "konkretny przykład",
+            "quote": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu.",
+            "source": "profil"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Utrzymanie"],
+        "interview_question": "Kto utrzymywał to rozwiązanie po wdrożeniu i co zmieniłbyś, gdybyś to Ty za nie odpowiadał?"
+      },
+      {
+        "label": "Kandydat G",
+        "confirmed_by_example": 3,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "konkretny przykład",
+            "quote": "Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji.",
+            "source": "profil"
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw.",
+            "source": "profil",
+            "note": "inny obszar: planowanie dostaw"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Podobny obszar zastosowania"],
+        "interview_question": "Twój projekt dotyczył innego obszaru. Co z tamtej pracy przeniósłbyś wprost do naszego zadania?"
+      },
+      {
+        "label": "Kandydat H",
+        "confirmed_by_example": 2,
+        "requirements": [
+          {
+            "id": "R1",
+            "requirement": "Własny komponent: kandydat sam zbudował część rozwiązania",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R2",
+            "requirement": "Sprawdzenie działania: testy, ewaluacja albo porównanie wyników",
+            "status": "konkretny przykład",
+            "quote": "Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+            "source": "profil"
+          },
+          {
+            "id": "R3",
+            "requirement": "Utrzymanie: kandydat odpowiadał za działanie po wdrożeniu",
+            "status": "brak",
+            "quote": null,
+            "source": null
+          },
+          {
+            "id": "R4",
+            "requirement": "Podobny obszar zastosowania",
+            "status": "brak",
+            "quote": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń.",
+            "source": "profil",
+            "note": "inny obszar: obsługa zgłoszeń"
+          }
+        ],
+        "material": "Materiały: fragment komponentu i wyniki testów.",
+        "gaps": ["Utrzymanie", "Podobny obszar zastosowania"],
+        "interview_question": "Kto utrzymywał to rozwiązanie po wdrożeniu i co zmieniłbyś, gdybyś to Ty za nie odpowiadał?"
+      }
+    ]
+  }
+]

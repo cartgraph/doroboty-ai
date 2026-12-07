@@ -1,0 +1,158 @@
+[
+  {
+    "set": 1,
+    "publication": {
+      "job_text_final": "Szukamy osoby do pracy z AI. Chcemy rozwijać zastosowania w obszarze: obsługa zgłoszeń.\n\nSzukamy osoby nastawionej na rezultaty. Będziesz współpracować z zespołem i rozwijać praktyczne rozwiązania.\n\nTryb pracy: hybrid. Forma współpracy: B2B. Lokalizacja: Łódź. Szczegóły projektu omówimy podczas rozmowy.\n\nPotrzebujemy osoby, która potrafi rozmawiać o swojej dotychczasowej pracy, współpracować z innymi i wyjaśnić decyzje. Nie oczekujemy znajomości wszystkich narzędzi z rynku. Ważne jest rozsądne dobieranie sposobu pracy do problemu. Na rozmowie możemy wrócić do jednego z opisanych projektów. Materiały klientów mogą pozostać prywatne; opisz wtedy, jaki zakres można omówić. Zależy nam na współpracy i odpowiedzialności za uzgodnione zadania, nie na samej liczbie kursów lub nazw narzędzi w profilu.",
+      "seniority_required": "mid",
+      "work_mode": "hybrid",
+      "contract_type": "B2B",
+      "location": "Łódź"
+    },
+    "screening_criteria_text": "Zadanie: Notatka do rekrutacji. Obszar: obsługa zgłoszeń. Zadanie: przygotowanie własnego komponentu, sprawdzenie działania i omówienie utrzymania. Pierwszy etap dotyczy jednego zespołu. Uzgodnienia między działami prowadzi właściciel procesu. Nie wymagamy, żeby nowa osoba od pierwszego dnia przejęła wszystkie kontakty w organizacji. Sprawdzamy własny zakres, rezultat i ograniczenia na przykładzie projektu. Poufne materiały można zastąpić opisem. Rekruter sprawdza warunki, manager omawia zadanie.\nWymagania: Własny wkład w podobne zadanie i możliwość omówienia decyzji.",
+    "applications": [
+      {
+        "label": "Kandydat A",
+        "match_score": 79.6,
+        "seniority_declared": "junior",
+        "application_answer_final": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: katalog produktów. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: katalog produktów. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie."
+      },
+      {
+        "label": "Kandydat B",
+        "match_score": 76.3,
+        "seniority_declared": "mid",
+        "application_answer_final": "Chodzi o projekt z obszaru: dokumenty operacyjne. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: dokumenty operacyjne. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      },
+      {
+        "label": "Kandydat C",
+        "match_score": 82.1,
+        "seniority_declared": "mid",
+        "application_answer_final": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie."
+      },
+      {
+        "label": "Kandydat D",
+        "match_score": 78.2,
+        "seniority_declared": "junior",
+        "application_answer_final": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: katalog produktów. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: katalog produktów. Przygotowywałem prompty i prezentację; implementację usługi wykonał drugi zespół. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Za zgodą zespołu mogę udostępnić fragment materiału. Nie wysyłam danych klientów."
+      },
+      {
+        "label": "Kandydat E",
+        "match_score": 70.5,
+        "seniority_declared": "mid",
+        "application_answer_final": "Chodzi o projekt z obszaru: dokumenty operacyjne. Sprawdzałem gotowe odpowiedzi i opisywałem przypadki. Osobę od integracji wybierał kierownik. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: dokumenty operacyjne. Sprawdzałem gotowe odpowiedzi i opisywałem przypadki. Osobę od integracji wybierał kierownik. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      },
+      {
+        "label": "Kandydat F",
+        "match_score": 90.3,
+        "seniority_declared": "mid",
+        "application_answer_final": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji. Zespół decydował o produkcie. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie."
+      },
+      {
+        "label": "Kandydat G",
+        "match_score": 78.5,
+        "seniority_declared": "mid",
+        "application_answer_final": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: wiedza zespołu. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Sprawdzałem gotowe odpowiedzi i opisywałem przypadki. Osobę od integracji wybierał kierownik.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu. Sprawdzałem gotowe odpowiedzi i opisywałem przypadki. Osobę od integracji wybierał kierownik. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie."
+      },
+      {
+        "label": "Kandydat H",
+        "match_score": 82.1,
+        "seniority_declared": "mid",
+        "application_answer_final": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: kontrola dokumentacji. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: kontrola dokumentacji. Przygotowywałem prompty i prezentację; implementację usługi wykonał drugi zespół. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      }
+    ],
+    "area": "obsługa zgłoszeń"
+  },
+  {
+    "set": 2,
+    "publication": {
+      "job_text_final": "Szukamy osoby do pracy z AI. Chcemy rozwijać zastosowania w obszarze: wiedza zespołu.\n\nOferujemy różnorodne zadania, możliwość rozwoju oraz wpływ na sposób wykorzystania nowych technologii.\n\nTryb pracy: hybrid. Forma współpracy: UoP. Lokalizacja: Poznań. Szczegóły projektu omówimy podczas rozmowy.\n\nPotrzebujemy osoby, która potrafi rozmawiać o swojej dotychczasowej pracy, współpracować z innymi i wyjaśnić decyzje. Nie oczekujemy znajomości wszystkich narzędzi z rynku. Ważne jest rozsądne dobieranie sposobu pracy do problemu. Na rozmowie możemy wrócić do jednego z opisanych projektów. Materiały klientów mogą pozostać prywatne; opisz wtedy, jaki zakres można omówić. Zależy nam na współpracy i odpowiedzialności za uzgodnione zadania, nie na samej liczbie kursów lub nazw narzędzi w profilu.",
+      "seniority_required": "mid",
+      "work_mode": "hybrid",
+      "contract_type": "UoP",
+      "location": "Poznań"
+    },
+    "screening_criteria_text": "Zadanie: Notatka do rekrutacji. Obszar: wiedza zespołu. Zadanie: przygotowanie własnego komponentu, sprawdzenie działania i omówienie utrzymania. Pierwszy etap dotyczy jednego zespołu. Uzgodnienia między działami prowadzi właściciel procesu. Nie wymagamy, żeby nowa osoba od pierwszego dnia przejęła wszystkie kontakty w organizacji. Sprawdzamy własny zakres, rezultat i ograniczenia na przykładzie projektu. Poufne materiały można zastąpić opisem. Rekruter sprawdza warunki, manager omawia zadanie.\nWymagania: Własny wkład w podobne zadanie i możliwość omówienia decyzji.",
+    "applications": [
+      {
+        "label": "Kandydat A",
+        "match_score": 67.6,
+        "seniority_declared": "senior",
+        "application_answer_final": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: wiedza zespołu. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Mój zakres obejmował kod indeksowania i zestaw testów. API pisała inna osoba.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu. Mój zakres obejmował kod indeksowania i zestaw testów. API pisała inna osoba. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      },
+      {
+        "label": "Kandydat B",
+        "match_score": 69.3,
+        "seniority_declared": "senior",
+        "application_answer_final": "Chodzi o projekt z obszaru: katalog produktów. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: katalog produktów. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Za zgodą zespołu mogę udostępnić fragment materiału. Nie wysyłam danych klientów."
+      },
+      {
+        "label": "Kandydat C",
+        "match_score": 67.9,
+        "seniority_declared": "mid",
+        "application_answer_final": "Chodzi o projekt z obszaru: planowanie dostaw. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      },
+      {
+        "label": "Kandydat D",
+        "match_score": 77.1,
+        "seniority_declared": "mid",
+        "application_answer_final": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: wiedza zespołu. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      },
+      {
+        "label": "Kandydat E",
+        "match_score": 69.4,
+        "seniority_declared": "mid",
+        "application_answer_final": "Chodzi o projekt z obszaru: katalog produktów. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: katalog produktów. Zbierałem uwagi do prototypu i porządkowałem przykłady. Nie miałem odpowiedzialności za utrzymanie. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: prezentacja demonstracji i przykłady odpowiedzi. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      },
+      {
+        "label": "Kandydat F",
+        "match_score": 64.4,
+        "seniority_declared": "mid",
+        "application_answer_final": "Chodzi o projekt z obszaru: wiedza zespołu. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: wiedza zespołu. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Publiczny opis nie zawiera wszystkich szczegółów. Mogę omówić zakres na rozmowie."
+      },
+      {
+        "label": "Kandydat G",
+        "match_score": 63.7,
+        "seniority_declared": "junior",
+        "application_answer_final": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Utrzymywałem komponent przetwarzania i przygotowałem scenariusze ewaluacji. Zespół decydował o produkcie. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Część danych jest prywatna. Mam wersję z usuniętymi nazwami klientów."
+      },
+      {
+        "label": "Kandydat H",
+        "match_score": 78.5,
+        "seniority_declared": "senior",
+        "application_answer_final": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: obsługa zgłoszeń. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół.",
+        "candidate_profile_raw": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Sam przygotowałem moduł wyszukiwania oraz porównanie wyników na danych testowych; warstwę interfejsu robił zespół. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+        "portfolio_raw": "Materiały: fragment komponentu i wyniki testów. Za zgodą zespołu mogę udostępnić fragment materiału. Nie wysyłam danych klientów."
+      }
+    ],
+    "area": "wiedza zespołu"
+  }
+]

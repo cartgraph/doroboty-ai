@@ -13,6 +13,7 @@ import {
   Building2,
   Settings,
   LayoutDashboard,
+  ListChecks,
 } from "lucide-react";
 import { BrandMark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -64,7 +65,12 @@ const employerNav = [
   ["/app", "Przegląd", LayoutDashboard],
   ["/app/oferty", "Moje oferty", BriefcaseBusiness],
   ["/app/kandydaci", "Kandydaci", Users],
+  ["/app/wybor", "Wybór do rozmowy", ListChecks],
   ["/app/organizacja", "Organizacja", Building2],
+] as const;
+const operatorNav = [
+  ["/app/case", "Materiały case study", FileText],
+  ["/app/badanie", "Badanie: karta dowodów", ListChecks],
 ] as const;
 export function Shell() {
   const { state, issue, error, clearError } = usePrototype();
@@ -86,7 +92,7 @@ export function Shell() {
     person?.role === "employer"
       ? employerNav
       : person?.role === "operator"
-        ? [["/app/case", "Materiały case study", FileText] as const]
+        ? operatorNav
         : candidateNav;
   const content = (
     <>
