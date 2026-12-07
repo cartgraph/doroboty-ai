@@ -65,3 +65,15 @@
 - „Usuń wszystkie dane badania” was briefly outlined because the shared destructive variant had 4.39:1 contrast; after `docs/tasks/destructive-button-contrast.md` it uses the corrected destructive variant again.
 - `npm run build`, existing `npx playwright test --trace off` (34 passed), typecheck, ESLint and `prettier --check .` passed.
 - `FEATURES.md` is updated in stage 4 together with the end-to-end test of the full session, as planned.
+
+### Stage 4 — end-to-end trial session, register and review
+
+- The prompt's stage 4 (deploy to Vercel, store the trial session in Supabase) is replaced by an automated trial session in the browser, following the decision to keep the project stack; the quest does not require a separate address.
+- `tests/e2e/evidence-study.spec.ts` (4 Chromium journeys):
+  - Full U1 session: operator → recruiter → operator, view A on set 1 and view B on set 2. Checks label and evidence order, keyboard tab and invite operation, the three-person limit with its reason, submit gating, a reload mid-round, return flags in the event CSV, no key words in it, analysis rows and summary CSV, and Axe on every screen. No external requests. The `analysis-page` chunk is requested only once the operator opens the analysis.
+  - Demo mode for both sets: the Polish decimal score, focus after removing people, and no sessions saved.
+  - Recovery of an unreadable save: download, no overwrite, explicit clear.
+  - No horizontal overflow at 390 and 320px on the operator pages, view B with expanded text and the view A detail.
+- Mutation check: forcing `isReturn` to false made the session journey fail on the event CSV; the model was restored.
+- `FEATURES.md`: new EMP-11 (`/#/app/wybor`) and OPS-12 (`/#/app/badanie`); OPS-10 was already taken by a removed entry. OPS-07 notes the decimal format. Sources and limits mention the study. `HOST-COMPONENTS.md` documents EvidenceStatus, the decision toggles, SelectionPanel and the study tables; `STATUS.md` has one row. The kit is unchanged.
+- Quest material (screenshot and Circle post draft) is kept outside the repository.
