@@ -164,6 +164,36 @@ describe("study session model", () => {
     ]);
   });
 
+  it("keeps demo actions out of the log even while a session is active", () => {
+    let s = play([create(), { type: "start_round" }, { type: "start_demo", view: "B", set: 2 }]);
+    s = play(
+      [invite("A", "demo"), { type: "expand_full_text", scope: "demo", label: "Kandydat A" }],
+      s,
+      3,
+    );
+    expect(s.demo?.decisions).toEqual({ "Kandydat A": "invited" });
+    expect(session(s).events.map((e) => e.type)).toEqual(["round_start"]);
+    expect(session(s).rounds[0].decisions).toEqual({});
+  });
+
+  it("does not block submission when the clock moved backwards during the round", () => {
+    const s = [
+      create(),
+      { type: "start_round" } as StudyAction,
+      ...completeRound().slice(0, -1),
+    ].reduce(
+      (state, action, i) =>
+        studyTransition(state, action, new Date(start + i * 1000).toISOString()),
+      emptyStudyState(),
+    );
+    const submitted = studyTransition(
+      s,
+      { type: "submit_round", scope: "session" },
+      new Date(start - 60_000).toISOString(),
+    );
+    expect(session(submitted).events.find((e) => e.type === "submit")?.durationMs).toBe(0);
+  });
+
   it("never logs the demo round and clears it when a session starts", () => {
     let s = play([
       { type: "start_demo", view: "B", set: 1 },

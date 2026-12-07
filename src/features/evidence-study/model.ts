@@ -66,7 +66,7 @@ export const sessionSchema = z.strictObject({
   createdAt: iso,
   currentRound: z.union([z.literal(0), z.literal(1)]),
   rounds: z.tuple([roundSchema, roundSchema]),
-  events: z.array(studyEventSchema).max(2000),
+  events: z.array(studyEventSchema).max(10_000),
   endedAt: iso.nullable(),
 });
 export type Session = z.infer<typeof sessionSchema>;
@@ -167,7 +167,8 @@ export function sessionStatus(state: StudyState, session: Session): SessionStatu
 
 export function roundDurationMs(round: Round) {
   if (!round.startedAt || !round.submittedAt) return null;
-  return Date.parse(round.submittedAt) - Date.parse(round.startedAt);
+  // A clock corrected backwards during a round must not block the submission.
+  return Math.max(0, Date.parse(round.submittedAt) - Date.parse(round.startedAt));
 }
 
 function knownLabel(label: string) {

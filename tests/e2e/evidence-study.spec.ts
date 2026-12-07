@@ -104,6 +104,11 @@ test("moderated U1 session runs both rounds, survives reload and feeds CSV and a
     "Kto utrzymywał moduł wyszukiwania po wdrożeniu?",
   );
   await page.getByRole("link", { name: "Wróć do listy", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Wybór do rozmowy", level: 1 })).toBeVisible();
+  // History navigation back to a detail is another open of the same person.
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "Kandydat C", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "Wróć do listy", exact: true }).click();
 
   for (const letter of ["G", "A"]) {
     await page.getByRole("link", { name: `Kandydat ${letter}`, exact: true }).click();
@@ -172,6 +177,16 @@ test("moderated U1 session runs both rounds, survives reload and feeds CSV and a
   );
   expect(events).toMatch(/"1","A","1","[^"]+","application_open","Kandydat C","true"/);
   expect(events).toMatch(/"2","B","2","[^"]+","full_text_expand","Kandydat F","true"/);
+  // C: click, reload, back navigation and a later click; every one after the first is a return.
+  const opensOfC = events
+    .split("\n")
+    .filter((line) => line.includes('"application_open","Kandydat C"'));
+  expect(opensOfC.map((line) => line.match(/"(true|false)","",""$/)?.[1])).toEqual([
+    "false",
+    "true",
+    "true",
+    "true",
+  ]);
   expect(events).toContain('"Jak ""sprawdzałaś/eś"" wyniki F?"');
   expect(events).not.toMatch(/continue|reject/i);
   expect(requests.analysisChunks).toEqual([]);
@@ -258,6 +273,12 @@ test("an unreadable study save is kept for download until the operator clears it
 
   await choose(page, "Prowadzący");
   await page.goto("/#/app/badanie");
+  await page.getByRole("button", { name: "Zakończ sesję", exact: true }).click();
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Zakończ sesję", exact: true })
+    .click();
+  await expect(page.getByRole("heading", { name: "Nowa sesja" })).toBeFocused();
   await page.getByRole("button", { name: "Usuń wszystkie dane badania", exact: true }).click();
   await page
     .getByRole("alertdialog")
@@ -333,4 +354,19 @@ test("study screens reflow at 390px and 320px", async ({ page }) => {
     await page.getByRole("link", { name: "Wróć do listy", exact: true }).click();
     await page.getByRole("button", { name: "Zmień zestaw lub widok", exact: true }).click();
   }
+});
+
+test("a failed analysis download keeps the operator workspace usable", async ({ page }) => {
+  await page.route("**/analysis-page-*.js", (route) => route.abort());
+  await choose(page, "Prowadzący");
+  await page.goto("/#/app/badanie");
+  await page.getByRole("link", { name: "Analiza wyników", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Nie udało się wczytać ekranu „Analiza wyników”",
+  );
+  await expect(page.getByRole("button", { name: "Odśwież stronę", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Badanie: karta dowodów" }).first().click();
+  await expect(
+    page.getByRole("heading", { name: "Badanie: karta dowodów", level: 1 }),
+  ).toBeVisible();
 });

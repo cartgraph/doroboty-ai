@@ -3,12 +3,10 @@ import { MatchScore } from "@/features/prototype/match-score";
 import { sortByLabel } from "./cards";
 import type { StudySet } from "./content";
 import { labelSlug, seniorityLabel } from "./labels";
-import type { Round, Scope } from "./model";
-import { useStudy } from "./store";
+import type { Round } from "./model";
 
 /** View A: today's list — labels A–H, score and declared level; details open on a new screen. */
-export function ScoreList({ set, round, scope }: { set: StudySet; round: Round; scope: Scope }) {
-  const { run } = useStudy();
+export function ScoreList({ set, round }: { set: StudySet; round: Round }) {
   return (
     <ol className="study-list">
       {sortByLabel(set.candidates).map((candidate) => {
@@ -19,12 +17,8 @@ export function ScoreList({ set, round, scope }: { set: StudySet; round: Round; 
             <article className="study-row" aria-labelledby={`row-${slug}`}>
               <div className="study-row-main">
                 <h3 id={`row-${slug}`} className="study-row-title">
-                  <Link
-                    to={`/app/wybor/kandydat/${slug}`}
-                    onClick={() => run({ type: "open_application", scope, label: candidate.label })}
-                  >
-                    {candidate.label}
-                  </Link>
+                  {/* The detail screen logs the open, so history navigation counts too. */}
+                  <Link to={`/app/wybor/kandydat/${slug}`}>{candidate.label}</Link>
                 </h3>
                 <p className="study-row-facts">
                   Poziom deklarowany: {seniorityLabel(candidate.seniority_declared)}
