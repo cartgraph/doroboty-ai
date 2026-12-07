@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import type { StoragePort } from "@/features/prototype/storage";
 import { emptyStudyState, studyTransition, type StudyAction, type StudyState } from "./model";
 import { readStudy, saveStudy } from "./storage";
@@ -17,7 +17,9 @@ function useStudyStore() {
   const [issue, setIssue] = useState(loaded.issue);
   const [error, setError] = useState("");
   const [blocked, setBlocked] = useState(loaded.blocked);
+  const [original, setOriginal] = useState(loaded.original);
   const latest = useRef(state);
+  const clearError = useCallback(() => setError(""), []);
   function commit(next: StudyState, replace = false) {
     latest.current = next;
     setState(next);
@@ -27,7 +29,10 @@ function useStudyStore() {
     try {
       saveStudy(browserStorage(), next);
       setIssue("");
-      if (replace) setBlocked(false);
+      if (replace) {
+        setBlocked(false);
+        setOriginal(null);
+      }
     } catch (e) {
       setIssue((e as Error).message);
     }
@@ -50,8 +55,9 @@ function useStudyStore() {
     issue,
     error,
     blocked,
+    original,
     run,
-    clearError: () => setError(""),
+    clearError,
     reset: () => commit(emptyStudyState(), true),
   };
 }

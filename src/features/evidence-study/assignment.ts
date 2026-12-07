@@ -31,6 +31,16 @@ export function slotForSequence(sequence: number): SlotIndex {
   return ((sequence - 1) % assignmentSlots.length) as SlotIndex;
 }
 
+/**
+ * Slot for the next session: the least used one, ties in U1→U4 order. Without deleted or
+ * interrupted sessions this is the same cycle as slotForSequence.
+ */
+export function suggestSlot(used: readonly SlotIndex[]): SlotIndex {
+  const counts = assignmentSlots.map(() => 0);
+  for (const slot of used) counts[slot]++;
+  return counts.indexOf(Math.min(...counts)) as SlotIndex;
+}
+
 export function roundsForSlot(slot: SlotIndex): readonly [RoundPlan, RoundPlan] {
   return assignmentSlots[slot];
 }

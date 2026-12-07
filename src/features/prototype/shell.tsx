@@ -68,6 +68,10 @@ const employerNav = [
   ["/app/wybor", "Wybór do rozmowy", ListChecks],
   ["/app/organizacja", "Organizacja", Building2],
 ] as const;
+const operatorNav = [
+  ["/app/case", "Materiały case study", FileText],
+  ["/app/badanie", "Badanie: karta dowodów", ListChecks],
+] as const;
 export function Shell() {
   const { state, issue, error, clearError } = usePrototype();
   const person = currentPerson(state);
@@ -88,7 +92,7 @@ export function Shell() {
     person?.role === "employer"
       ? employerNav
       : person?.role === "operator"
-        ? [["/app/case", "Materiały case study", FileText] as const]
+        ? operatorNav
         : candidateNav;
   const content = (
     <>

@@ -29,7 +29,8 @@ export function RecruiterPage() {
   const notice = issue ? <Notice>{issue}</Notice> : null;
   if (session) {
     const number = session.currentRound + 1;
-    if (phase === "instructions") return <Instructions number={number} key={`i${number}`} />;
+    if (phase === "instructions")
+      return <Instructions number={number} view={round.view} key={`i${number}`} />;
     if (phase === "break") return <Break key="break" />;
     if (phase === "done") return <Done key="done" />;
   } else if (!round) {
@@ -213,7 +214,12 @@ function DemoResult({ round }: { round: Round }) {
   );
 }
 
-function Instructions({ number }: { number: number }) {
+const viewInstructions: Record<StudyView, string> = {
+  A: "Lista pokazuje wynik dopasowania (Match Score) i deklarowany poziom. Otwórz zgłoszenie, aby przeczytać odpowiedź, profil i portfolio, i wybierz osobę przyciskiem „Wybierz do rozmowy”.",
+  B: "Przy każdym zgłoszeniu zobaczysz kartę dowodów: cztery wymagania z briefu, dosłowny fragment od kandydata i ocenę „konkretny przykład”, „tylko deklaracja” albo „brak”. Zapraszasz lub odkładasz osobę bezpośrednio na karcie.",
+};
+
+function Instructions({ number, view }: { number: number; view: StudyView }) {
   const { run, error } = useCurrentRound();
   const heading = useHeadingFocus();
   return (
@@ -225,6 +231,7 @@ function Instructions({ number }: { number: number }) {
       <p className="study-lead">{TASK_TEXT}</p>
       <ol className="study-steps">
         <li>Przeczytaj ogłoszenie i brief rekrutacyjny na górze ekranu.</li>
+        <li>{viewInstructions[view]}</li>
         <li>Przejrzyj zgłoszenia ośmiu osób w taki sposób, w jaki robisz to na co dzień.</li>
         <li>Wybierz 3 osoby i przy każdej wpisz, o co zapytasz najpierw.</li>
         <li>Kliknij „Zatwierdź wybór”. Czas liczymy od rozpoczęcia rundy do zatwierdzenia.</li>

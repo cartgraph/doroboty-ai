@@ -4,7 +4,13 @@ import { emptyStudyState, studyStateSchema, type StudyState } from "./model";
 export const STUDY_STORAGE_KEY = "doroboty.evidence-study.v1";
 const MAX_BYTES = 2_000_000;
 
-export type StudyLoad = { state: StudyState; issue: string; blocked: boolean };
+/** `original` keeps an unreadable save so the moderator can download it before clearing. */
+export type StudyLoad = {
+  state: StudyState;
+  issue: string;
+  blocked: boolean;
+  original: string | null;
+};
 
 export function readStudy(storage: StoragePort | null): StudyLoad {
   if (!storage)
@@ -12,20 +18,24 @@ export function readStudy(storage: StoragePort | null): StudyLoad {
       state: emptyStudyState(),
       issue: "Zapis w przeglądarce jest niedostępny. Pobierz CSV przed zamknięciem strony.",
       blocked: false,
+      original: null,
     };
+  let raw: string | null = null;
   try {
-    const raw = storage.getItem(STUDY_STORAGE_KEY);
+    raw = storage.getItem(STUDY_STORAGE_KEY);
     return {
       state: raw ? studyStateSchema.parse(JSON.parse(raw)) : emptyStudyState(),
       issue: "",
       blocked: false,
+      original: null,
     };
   } catch {
     return {
       state: emptyStudyState(),
       issue:
-        "Nie udało się odczytać zapisanych sesji badania. Nie nadpisujemy ich; wyczyść dane badania u prowadzącego, aby zacząć od nowa.",
+        "Nie udało się odczytać zapisanych sesji badania. Nie nadpisujemy ich; prowadzący może pobrać poprzedni zapis i wyczyścić dane badania.",
       blocked: true,
+      original: raw,
     };
   }
 }

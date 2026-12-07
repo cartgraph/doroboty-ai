@@ -1,4 +1,5 @@
 "use client";
+import type { ComponentProps } from "react";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -18,6 +19,7 @@ export function ConfirmDialog({
   pending,
   error,
   label = "Potwierdź",
+  finalFocus,
 }: {
   open: boolean;
   onOpenChange: (value: boolean) => void;
@@ -27,6 +29,8 @@ export function ConfirmDialog({
   pending: boolean;
   error?: string;
   label?: string;
+  /** Where focus goes on close; defaults to the trigger. Use it when the trigger disappears. */
+  finalFocus?: ComponentProps<typeof AlertDialogContent>["finalFocus"];
 }) {
   return (
     <AlertDialog
@@ -35,7 +39,7 @@ export function ConfirmDialog({
         if (!pending) onOpenChange(value);
       }}
     >
-      <AlertDialogContent>
+      <AlertDialogContent finalFocus={finalFocus}>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { roundsForSlot, slotForSequence, slotName } from "./assignment";
+import {
+  roundsForSlot,
+  slotForSequence,
+  slotName,
+  suggestSlot,
+  type SlotIndex,
+} from "./assignment";
 
 const describeSlot = (sequence: number) => {
   const slot = slotForSequence(sequence);
@@ -26,6 +32,13 @@ describe("counterbalanced assignment", () => {
       expect(rounds.map((r) => r.view).sort()).toEqual(["A", "B"]);
       expect(rounds.map((r) => r.set).sort()).toEqual([1, 2]);
     }
+  });
+
+  it("suggests the cycle and refills a slot freed by a deleted or interrupted session", () => {
+    const used: SlotIndex[] = [];
+    for (let i = 0; i < 5; i++) used.push(suggestSlot(used));
+    expect(used.map(slotName)).toEqual(["U1", "U2", "U3", "U4", "U1"]);
+    expect(slotName(suggestSlot([0, 2, 3]))).toBe("U2");
   });
 
   it("rejects sequences that do not start at 1", () => {

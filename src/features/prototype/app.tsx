@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { HashRouter, Routes, Route, Navigate } from "react-router";
 import { PrototypeProvider } from "./store";
 import { Shell, NotFound } from "./shell";
@@ -20,6 +21,9 @@ import { CasePage } from "./case";
 import { StudyProvider } from "@/features/evidence-study/store";
 import { RecruiterPage } from "@/features/evidence-study/recruiter-page";
 import { CandidateDetail } from "@/features/evidence-study/candidate-detail";
+import { ModeratorPage } from "@/features/evidence-study/moderator-page";
+// Separate chunk: the analysis is the only screen that reads the study's outcome key.
+const AnalysisPage = lazy(() => import("@/features/evidence-study/analysis-page"));
 function AppRoutes() {
   return (
     <Routes>
@@ -149,6 +153,24 @@ function AppRoutes() {
           element={
             <RequireRole role="employer">
               <CandidateDetail />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/badanie"
+          element={
+            <RequireRole role="operator">
+              <ModeratorPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/badanie/analiza"
+          element={
+            <RequireRole role="operator">
+              <Suspense fallback={<p role="status">Wczytywanie analizy…</p>}>
+                <AnalysisPage />
+              </Suspense>
             </RequireRole>
           }
         />

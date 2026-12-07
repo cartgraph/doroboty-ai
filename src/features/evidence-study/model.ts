@@ -22,7 +22,7 @@ const question = z.string().max(1000);
 export const participantCodeSchema = z
   .string()
   .trim()
-  .min(1, "Wpisz kod uczestnika, np. U1.")
+  .min(1, "Wpisz kod uczestnika, np. R01.")
   .max(20, "Kod może mieć najwyżej 20 znaków.")
   .regex(/^[A-Za-z0-9_-]+$/, "Użyj liter, cyfr, „-” lub „_” (bez imion i spacji).");
 
@@ -158,6 +158,13 @@ export function sessionPhase(session: Session): SessionPhase {
   return round.startedAt ? "round" : "instructions";
 }
 
+export type SessionStatus = "active" | "complete" | "interrupted";
+/** Interrupted sessions ended before both rounds were submitted; analysis summaries skip them. */
+export function sessionStatus(state: StudyState, session: Session): SessionStatus {
+  if (state.activeSessionId === session.id) return "active";
+  return session.rounds.every((r) => r.submittedAt) ? "complete" : "interrupted";
+}
+
 export function roundDurationMs(round: Round) {
   if (!round.startedAt || !round.submittedAt) return null;
   return Date.parse(round.submittedAt) - Date.parse(round.startedAt);
@@ -195,6 +202,8 @@ export function studyTransition(
       if (activeSession(s)) throw new StudyError("Najpierw zakończ trwającą sesję.");
       if (s.sessions.some((x) => x.id === action.id)) throw new StudyError("Sesja już istnieje.");
       const code = participantCodeSchema.parse(action.participantCode);
+      if (s.sessions.some((x) => x.participantCode.toLowerCase() === code.toLowerCase()))
+        throw new StudyError(`Kod ${code} ma już sesję. Użyj innego kodu albo usuń tamtą sesję.`);
       const [first, second] = roundsForSlot(action.slot);
       s.sessions.push({
         id: action.id,
@@ -208,6 +217,8 @@ export function studyTransition(
         endedAt: null,
       });
       s.activeSessionId = action.id;
+      // A leftover demo round must not reappear for the next person after the session.
+      s.demo = null;
       break;
     }
     case "start_round": {

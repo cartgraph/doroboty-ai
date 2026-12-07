@@ -604,6 +604,161 @@
   overflow-wrap: anywhere;
 }
 
+/* Moderator and analysis (operator persona): outlined panels and a plain data table. */
+.study-moderator,
+.study-analysis {
+  max-width: 1120px;
+}
+.study-analysis > .back-link {
+  margin-bottom: 18px;
+}
+.study-moderator-notice {
+  max-width: 760px;
+  margin-top: 20px;
+}
+.study-moderator-notice .prototype-notice {
+  padding: 14px 18px;
+}
+.study-alert {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  max-width: 760px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.study-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 28px;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--gui-text);
+  border-radius: 24px;
+  background: white;
+}
+.study-panel h2,
+.study-sessions h2 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+.study-panel .study-facts {
+  margin-top: 0;
+}
+.study-panel > [data-slot="button"] {
+  justify-self: start;
+}
+.study-form .field {
+  gap: 6px;
+}
+.study-form .field > label {
+  font-weight: 600;
+}
+.study-form .field .record-caption,
+.study-form .error-message {
+  margin: 0;
+}
+.study-form .study-choice {
+  padding-bottom: 12px;
+}
+.study-form .study-choice .record-caption {
+  clear: both;
+  margin-top: 4px;
+}
+.study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.study-sessions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 40px;
+}
+.study-sessions > [data-slot="button"] {
+  justify-self: start;
+}
+.study-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.study-section-head h2:focus-visible {
+  outline: 2px solid var(--gui-focus);
+  outline-offset: 3px;
+}
+.study-empty {
+  padding: 18px 20px;
+  border: 1px solid var(--gui-text);
+  border-radius: 18px;
+  background: white;
+  font-size: 15px;
+}
+.study-summary-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.study-summary-table h3 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.study-table-scroll {
+  /* Contains absolutely positioned screen-reader text so it cannot widen the page. */
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--gui-text);
+  border-radius: 18px;
+  background: white;
+}
+.study-table-scroll:focus-visible {
+  outline: 2px solid var(--gui-focus);
+  outline-offset: 3px;
+}
+.study-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+.study-table th,
+.study-table td {
+  padding: 11px 12px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.study-table thead th {
+  /* Multi-word headers wrap so the numeric columns fit beside the side navigation. */
+  white-space: normal;
+  vertical-align: bottom;
+  background: var(--gui-canvas);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gui-text-muted);
+}
+.study-table tbody tr {
+  border-top: 1px solid #d8d5d1;
+}
+.study-table tbody th {
+  font-weight: 600;
+}
+.study-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.study-table td:last-child [data-slot="button"] {
+  min-height: 36px;
+}
+
 /* Detail page (view A): sheet + invitation panel. */
 .study-detail-layout {
   margin-top: 40px;
@@ -688,5 +843,12 @@
   }
   .selection-panel {
     padding: 18px 16px;
+  }
+  .study-panel {
+    padding: 18px 16px 20px;
+  }
+  .study-panel h2,
+  .study-sessions h2 {
+    font-size: 26px;
   }
 }
