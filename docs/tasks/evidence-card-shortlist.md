@@ -65,3 +65,23 @@
 - „Usuń wszystkie dane badania” was briefly outlined because the shared destructive variant had 4.39:1 contrast; after `docs/tasks/destructive-button-contrast.md` it uses the corrected destructive variant again.
 - `npm run build`, existing `npx playwright test --trace off` (34 passed), typecheck, ESLint and `prettier --check .` passed.
 - `FEATURES.md` is updated in stage 4 together with the end-to-end test of the full session, as planned.
+
+### Stage 4 — end-to-end trial session, register and review
+
+- The prompt's stage 4 (deploy to Vercel, store the trial session in Supabase) is replaced by an automated trial session in the browser, following the decision to keep the project stack; the quest does not require a separate address.
+- `tests/e2e/evidence-study.spec.ts` (4 Chromium journeys):
+  - Full U1 session: operator → recruiter → operator, view A on set 1 and view B on set 2. Checks label and evidence order, keyboard tab and invite operation, the three-person limit with its reason, submit gating, a reload mid-round, return flags in the event CSV, no key words in it, analysis rows and summary CSV, and Axe on every screen. No external requests. The `analysis-page` chunk is requested only once the operator opens the analysis.
+  - Demo mode for both sets: the Polish decimal score, focus after removing people, and no sessions saved.
+  - Recovery of an unreadable save: download, no overwrite, explicit clear.
+  - No horizontal overflow at 390 and 320px on the operator pages, view B with expanded text and the view A detail.
+- Mutation check: forcing `isReturn` to false made the session journey fail on the event CSV; the model was restored.
+- `FEATURES.md`: new EMP-11 (`/#/app/wybor`) and OPS-12 (`/#/app/badanie`); OPS-10 was already taken by a removed entry. OPS-07 notes the decimal format. Sources and limits mention the study. `HOST-COMPONENTS.md` documents EvidenceStatus, the decision toggles, SelectionPanel and the study tables; `STATUS.md` has one row. The kit is unchanged.
+- Quest material (screenshot and Circle post draft) is kept outside the repository.
+- Separate review (an independent agent read the branch diff; no blocking defects). The five findings were checked and handled:
+  1. View A opens were logged only from the list link, so back/forward to a detail was not counted. The detail screen now logs every display once per history entry; a ref keyed by `location.key` stops StrictMode's repeated effect from logging twice. In dev, one click logged one open and a back navigation one return; the journey asserts click, reload, back and re-click for C.
+  2. Focus fell to `<body>` after „Zakończ sesję” because its panel disappears. Focus now moves to the „Nowa sesja” heading, both directly and after the confirmation dialog (journey assertion).
+  3. A clock corrected backwards could make the round duration negative and block submission. The duration is clamped at 0 (unit test). The event cap was raised from 2000 to 10,000 per session; the existing 2 MB storage message still applies.
+  4. A failed download of the lazy analysis chunk unmounted the whole app. `ChunkBoundary` now shows a reload notice inside the shell (journey with the chunk request aborted).
+  5. The demo "logs nothing" checks could not fail without an active session. A unit test now runs demo actions during an active session; removing the scope guard makes it fail (mutation checked).
+- Final `./scripts/verify`: formatting, design-system check (67 files, 6 kit tests), ESLint, types, 61 unit tests, baseline packet, build and 40 Chromium journeys passed. After the build, all 16 key entries are in `analysis-page-*.js` and none in the main chunk.
+- Not covered: human sessions with recruiters, CI, publishing and course review.

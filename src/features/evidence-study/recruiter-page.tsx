@@ -107,7 +107,7 @@ function RoundScreen({
             </p>
           </div>
           {round.view === "A" ? (
-            <ScoreList set={set} round={round} scope={scope} />
+            <ScoreList set={set} round={round} />
           ) : (
             <EvidenceList set={set} round={round} scope={scope} />
           )}

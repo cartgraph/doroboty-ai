@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from "react-router";
+import { useEffect, useRef } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router";
 import { BackLink } from "@/components/back-link";
 import { RecordSheet } from "@/components/record-sheet";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -14,8 +15,17 @@ export function CandidateDetail() {
   const { round, set, scope, phase, run, error } = useCurrentRound();
   const label = slugLabel(slug);
   const candidate = set?.candidates.find((c) => c.label === label);
-  if (!round || !set || phase !== "round" || round.view !== "A" || !candidate)
-    return <Navigate to="/app/wybor" replace />;
+  const shown = !!round && phase === "round" && round.view === "A" && !!candidate;
+  const { key } = useLocation();
+  const loggedEntry = useRef<string | null>(null);
+  // Every display of a detail counts as an open, also via back/forward or reload. The ref
+  // keeps StrictMode's repeated effect in the same mount from logging the entry twice.
+  useEffect(() => {
+    if (!shown || !candidate || loggedEntry.current === key) return;
+    loggedEntry.current = key;
+    run({ type: "open_application", scope, label: candidate.label });
+  }, [shown, candidate, key, run, scope]);
+  if (!round || !set || !shown || !candidate) return <Navigate to="/app/wybor" replace />;
   const invited = round.decisions[candidate.label] === "invited";
   const blocked = !invited && invitedLabels(round).length >= INVITE_LIMIT;
   return (

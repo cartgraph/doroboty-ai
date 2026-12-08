@@ -22,6 +22,7 @@ import { StudyProvider } from "@/features/evidence-study/store";
 import { RecruiterPage } from "@/features/evidence-study/recruiter-page";
 import { CandidateDetail } from "@/features/evidence-study/candidate-detail";
 import { ModeratorPage } from "@/features/evidence-study/moderator-page";
+import { ChunkBoundary } from "@/features/evidence-study/chunk-boundary";
 // Separate chunk: the analysis is the only screen that reads the study's outcome key.
 const AnalysisPage = lazy(() => import("@/features/evidence-study/analysis-page"));
 function AppRoutes() {
@@ -168,9 +169,11 @@ function AppRoutes() {
           path="app/badanie/analiza"
           element={
             <RequireRole role="operator">
-              <Suspense fallback={<p role="status">Wczytywanie analizy…</p>}>
-                <AnalysisPage />
-              </Suspense>
+              <ChunkBoundary what="Analiza wyników">
+                <Suspense fallback={<p role="status">Wczytywanie analizy…</p>}>
+                  <AnalysisPage />
+                </Suspense>
+              </ChunkBoundary>
             </RequireRole>
           }
         />

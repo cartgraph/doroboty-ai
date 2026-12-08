@@ -647,6 +647,10 @@
   line-height: 1.15;
   letter-spacing: -0.5px;
 }
+.study-panel h2:focus-visible {
+  outline: 2px solid var(--gui-focus);
+  outline-offset: 3px;
+}
 .study-panel .study-facts {
   margin-top: 0;
 }

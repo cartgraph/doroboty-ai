@@ -75,12 +75,19 @@ export function ModeratorPage() {
   const prototype = usePrototype();
   const navigate = useNavigate();
   const sessionsHeading = useRef<HTMLHeadingElement>(null);
-  const focusSessions = useRef(false);
+  // Where focus goes once the control that triggered an action has disappeared.
+  const focusAfterDialog = useRef<"sessions" | "new-session" | null>(null);
+  const [focusNewSession, setFocusNewSession] = useState(false);
   const [pending, setPending] = useState<Pending | null>(null);
   const active = activeSession(study.state);
   const { clearError } = study;
   // A rejected action's message belongs to this visit only.
   useEffect(() => clearError, [clearError]);
+  useEffect(() => {
+    if (!focusNewSession) return;
+    document.getElementById("new-session-heading")?.focus();
+    setFocusNewSession(false);
+  }, [focusNewSession]);
   const events = study.state.sessions.reduce((sum, s) => sum + s.events.length, 0);
 
   function handOver() {
@@ -93,7 +100,7 @@ export function ModeratorPage() {
     if (pending.kind === "end") ok = study.run({ type: "end_session" });
     else if (pending.kind === "delete") ok = study.run({ type: "delete_session", id: pending.id });
     else ok = study.run({ type: "clear_all" });
-    focusSessions.current = ok && pending.kind !== "end";
+    focusAfterDialog.current = !ok ? null : pending.kind === "end" ? "new-session" : "sessions";
     setPending(null);
   }
 
@@ -175,11 +182,10 @@ export function ModeratorPage() {
             <Button onClick={handOver}>Przekaż uczestnikowi</Button>
             <Button
               variant="outline"
-              onClick={() =>
-                sessionPhase(active) === "done"
-                  ? study.run({ type: "end_session" })
-                  : setPending({ kind: "end" })
-              }
+              onClick={() => {
+                if (sessionPhase(active) !== "done") setPending({ kind: "end" });
+                else if (study.run({ type: "end_session" })) setFocusNewSession(true);
+              }}
             >
               Zakończ sesję
             </Button>
@@ -311,9 +317,11 @@ export function ModeratorPage() {
         pending={false}
         onConfirm={confirm}
         finalFocus={() => {
-          if (!focusSessions.current) return true;
-          focusSessions.current = false;
-          return sessionsHeading.current;
+          const target = focusAfterDialog.current;
+          focusAfterDialog.current = null;
+          if (target === "sessions") return sessionsHeading.current;
+          if (target === "new-session") return document.getElementById("new-session-heading");
+          return true;
         }}
       />
     </div>
@@ -354,7 +362,9 @@ function NewSessionForm({ suggested, onStarted }: { suggested: SlotIndex; onStar
 
   return (
     <form className="study-panel study-form" onSubmit={submit} noValidate>
-      <h2>Nowa sesja</h2>
+      <h2 id="new-session-heading" tabIndex={-1}>
+        Nowa sesja
+      </h2>
       <div className="field">
         <label htmlFor="participant-code">Kod uczestnika</label>
         <Input
